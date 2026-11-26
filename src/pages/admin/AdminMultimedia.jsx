@@ -142,18 +142,32 @@ export default function AdminMultimedia() {
                 {banner.activo ? 'El banner está VISIBLE en la web' : 'El banner está OCULTO'}
               </div>
             </div>
-            <label style={styles.switch}>
-              <input
-                type="checkbox"
-                checked={banner.activo}
-                onChange={(e) => {
-                  setBanner((prev) => ({ ...prev, activo: e.target.checked }))
-                  setBannerGuardado(false)
+            <button
+              type="button"
+              role="switch"
+              aria-checked={banner.activo}
+              disabled={!banner.imagen}
+              onClick={() => {
+                if (!banner.imagen) return
+                setBanner((prev) => ({ ...prev, activo: !prev.activo }))
+                setBannerGuardado(false)
+              }}
+              style={{
+                ...styles.switchBtn,
+                background: !banner.imagen ? '#e2e8f0' : banner.activo ? 'var(--primary)' : '#cbd5e1',
+                cursor: !banner.imagen ? 'not-allowed' : 'pointer',
+                opacity: !banner.imagen ? 0.6 : 1,
+              }}
+              title={!banner.imagen ? 'Sube una imagen para activar el banner' : (banner.activo ? 'Desactivar banner' : 'Activar banner')}
+            >
+              <span
+                style={{
+                  ...styles.switchKnob,
+                  transform: banner.activo ? 'translateX(24px)' : 'translateX(0px)',
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
                 }}
-                disabled={!banner.imagen}
               />
-              <span style={styles.slider} />
-            </label>
+            </button>
           </div>
 
           {!banner.imagen && (
@@ -379,19 +393,25 @@ const styles = {
     borderRadius: 12,
     border: '1px solid var(--border)',
   },
-  switch: {
+  switchBtn: {
     position: 'relative',
-    display: 'inline-block',
-    width: 50,
-    height: 26,
+    display: 'inline-flex',
+    alignItems: 'center',
+    width: 52,
+    height: 28,
+    borderRadius: 9999,
+    border: 'none',
+    padding: 2,
+    transition: 'background-color 0.25s ease',
+    outline: 'none',
   },
-  slider: {
-    position: 'absolute',
-    cursor: 'pointer',
-    inset: 0,
-    backgroundColor: '#cbd5e1',
-    transition: '0.3s',
-    borderRadius: 34,
+  switchKnob: {
+    display: 'inline-block',
+    width: 24,
+    height: 24,
+    borderRadius: '50%',
+    backgroundColor: '#ffffff',
+    transition: 'transform 0.25s ease',
   },
   label: {
     display: 'block',

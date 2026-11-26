@@ -100,7 +100,7 @@ export default function Contacto() {
               <div style={styles.infoItem}>
                 <div>
                   <strong>Email</strong>
-                  <p style={styles.infoText}>info@comunetmax.com</p>
+                  <p style={styles.infoText}>Administracion@comunetmax.com</p>
                 </div>
               </div>
               <div style={styles.infoItem}>
